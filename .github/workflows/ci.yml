@@ -1,0 +1,33 @@
+name: CI - verification
+on:
+  push:
+  pull_request:
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Demarrer l'application avec Docker
+        run: docker compose up -d --build
+
+      - name: Attendre que le site reponde
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS -o /dev/null http://localhost:8080/index.html && exit 0
+            sleep 1
+          done
+          echo "Le site ne repond pas"
+          exit 1
+
+      - name: Verifier la syntaxe PHP
+        run: |
+          docker compose exec -T web sh -c 'for f in /var/www/html/*.php /var/www/tests/*.php; do php -l "$f" || exit 1; done'
+
+      - name: Lancer les tests PHP
+        run: docker compose exec -T web php /var/www/tests/test_app.php
+
+      - name: Logs en cas d'echec
+        if: failure()
+        run: docker compose logs
