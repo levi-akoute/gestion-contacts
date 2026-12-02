@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,8 +8,76 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Dev A : remplacer ce contenu par la page d'inscription / connexion -->
-  <h1>Inscription (page a construire)</h1>
+
+  <div class="container">
+    <div class="card auth-card">
+      
+      <!-- Partie gauche : Formulaires -->
+      <div class="auth-forms">
+        
+        <!-- Zone d'affichage des erreurs -->
+        <div id="error-box" class="error" style="display: none;"></div>
+
+        <!-- Formulaire d'inscription (Affiché par défaut) -->
+        <form id="register-form">
+          <h2>Inscription</h2>
+          
+          <div class="field">
+            <label for="reg-nom">Nom complet</label>
+            <input type="text" id="reg-nom" name="nom" placeholder="Votre nom" required>
+          </div>
+
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" name="email" placeholder="exemple@email.com" required>
+          </div>
+
+          <div class="field">
+            <label for="reg-password">Mot de passe</label>
+            <input type="password" id="reg-password" name="motdepasse" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" class="btn">S'inscrire</button>
+
+          <p class="switch-text">
+            Déjà inscrit ? <a href="#" id="show-login">Se connecter</a>
+          </p>
+        </form>
+
+        <!-- Formulaire de connexion (Masqué par défaut) -->
+        <form id="login-form" style="display: none;">
+          <h2>Connexion</h2>
+
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" name="email" placeholder="exemple@email.com" required>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Mot de passe</label>
+            <input type="password" id="login-password" name="motdepasse" placeholder="••••••••" required>
+          </div>
+
+          <button type="submit" class="btn">Se connecter</button>
+
+          <p class="switch-text">
+            Pas encore de compte ? <a href="#" id="show-register">S'inscrire</a>
+          </p>
+        </form>
+
+      </div>
+
+      <!-- Partie droite : Panneau décoratif diagonal -->
+      <div class="auth-welcome">
+        <div class="welcome-content">
+          <h2>BIENVENUE !</h2>
+          <p>Gérez votre carnet de contacts facilement et en toute sécurité.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <script src="auth.js"></script>
 </body>
 </html>
