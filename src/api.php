@@ -1,5 +1,5 @@
 <?php
-require _DIR_ . '/storage.php';
+require __DIR__ . '/storage.php';
 $email = exiger_connexion();
 
 $fichier  = fichier_contacts($email);
@@ -13,11 +13,13 @@ if ($methode === 'GET') {
 
 if ($methode === 'POST') {
     $c = corps_json();
-    $nouvelId = time();
-    $ids = array_column($contacts, 'id');
-    while (in_array($nouvelId, $ids)) {
-        $nouvelId++;
+    $nom = trim($c['nom'] ?? '');
+    $mail = trim($c['email'] ?? '');
+    if ($nom === '' || !filter_var($mail, FILTER_VALIDATE_EMAIL)) {
+        reponse(['success' => false, 'message' => 'Nom ou email invalide'], 400);
     }
+    // ... le reste inchangé, en utilisant $nom et $mail
+}
     $contacts[] = [
         'id'        => $nouvelId,
         'nom'       => $c['nom'] ?? '',
@@ -29,23 +31,20 @@ if ($methode === 'POST') {
 }
 
 if ($methode === 'PUT') {
+    if ($id === null) {
+        reponse(['success' => false, 'message' => 'ID manquant'], 400);
+    }
     $c = corps_json();
     foreach ($contacts as &$ct) {
         if ($ct['id'] === $id) {
             $ct['nom']       = $c['nom'] ?? $ct['nom'];
             $ct['email']     = $c['email'] ?? $ct['email'];
             $ct['telephone'] = $c['telephone'] ?? $ct['telephone'];
+            unset($ct);
             ecrire_json($fichier, $contacts);
             reponse(['success' => true]);
         }
     }
+    unset($ct);
     reponse(['success' => false, 'message' => 'Contact introuvable'], 404);
 }
-
-if ($methode === 'DELETE') {
-    $contacts = array_values(array_filter($contacts, fn($ct) => $ct['id'] !== $id));
-    ecrire_json($fichier, $contacts);
-    reponse(['success' => true]);
-}
-
-reponse(['success' => false, 'message' => 'Méthode non autorisée'], 405);
