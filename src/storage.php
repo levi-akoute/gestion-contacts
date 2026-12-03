@@ -32,10 +32,10 @@ function fichier_contacts($email) {
 }
 
 // Envoie une reponse JSON avec un code HTTP puis arrete le script.
-function reponse($donnees, $code = 200) {
+function reponse($date, $code = 200) {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
-    echo json_encode($donnees, JSON_UNESCAPED_UNICODE);
+    echo json_encode($data);
     exit;
 }
 

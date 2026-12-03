@@ -2,13 +2,45 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mes contacts - Carnet de contacts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carnet de contacts</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Dev B : remplacer ce contenu par la page de gestion des contacts -->
-  <h1>Mes contacts (page a construire)</h1>
+  <div class="container">
+    <div class="card">
+      <h1>Carnet de contacts</h1>
+      <p id="bienvenue">Bienvenue, ...</p>
+      <button class="btn" id="btn-deconnexion">Déconnexion</button>
+    </div>
+
+    <div class="card">
+      <h2>Ajouter un contact</h2>
+      <p class="error" id="erreur"></p>
+      <div class="field">
+        <input type="text" id="nom" placeholder="Nom">
+      </div>
+      <div class="field">
+        <input type="email" id="email" placeholder="Email">
+      </div>
+      <div class="field">
+        <input type="tel" id="telephone" placeholder="Téléphone">
+      </div>
+      <button class="btn" id="btn-ajouter">Ajouter</button>
+    </div>
+
+    <div class="card">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nom</th><th>Email</th><th>Téléphone</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="liste"></tbody>
+      </table>
+    </div>
+  </div>
+
   <script src="contacts.js"></script>
 </body>
 </html>
