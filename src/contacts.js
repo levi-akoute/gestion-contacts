@@ -1,4 +1,4 @@
-// const erreur = document.getElementById('erreur');
+const erreur = document.getElementById('erreur');
 const liste = document.getElementById('liste');
 
 function afficherErreur(msg) {
@@ -93,4 +93,4 @@ document.getElementById('btn-deconnexion').onclick = async () => {
   window.location.href = 'index.html';
 };
 
-init();Dev B : ajouter, modifier, supprimer des contacts (voir le contrat dans le README).
+init();
