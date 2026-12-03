@@ -1,4 +1,221 @@
-/* Dev C : feuille de style commune aux deux pages (index.html et contacts.html) */
+/* Réinitialisation et base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
 body {
-  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0b0719 0%, #2a1b6e 50%, #5e43f3 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  padding: 20px;
+}
+
+/* Conteneur principal (commun) */
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Carte principale (commune) */
+.card {
+  background-color: #0d0a1a;
+  border: 2px solid #5e43f3;
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(94, 67, 243, 0.3);
+  overflow: hidden;
+  padding: 30px;
+}
+
+/* Mise en page spécifique à la carte d'authentification (comme sur l'image) */
+.auth-card {
+  display: flex;
+  padding: 0;
+  min-height: 480px;
+  position: relative;
+}
+
+.auth-forms {
+  flex: 1;
+  padding: 45px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 2;
+}
+
+.auth-forms h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+/* Panneau droit avec effet diagonal violet */
+.auth-welcome {
+  flex: 1;
+  background: linear-gradient(135deg, #1b1145 0%, #5e43f3 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  text-align: right;
+  padding: 40px;
+  clip-path: polygon(25% 0, 100% 0, 100% 100%, 0% 100%);
+  margin-left: -60px;
+}
+
+.welcome-content {
+  max-width: 240px;
+}
+
+.welcome-content h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.welcome-content p {
+  font-size: 14px;
+  color: #dcd6ff;
+  line-height: 1.5;
+}
+
+/* Champs de formulaire (commun) */
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  color: #b8b2d8;
+  margin-bottom: 6px;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 5px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #48388a;
+  color: #ffffff;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.field input:focus {
+  border-bottom-color: #7c63ff;
+}
+
+/* Boutons (communs) */
+.btn {
+  width: 100%;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #3c26a8, #6c52ff);
+  color: #ffffff;
+  border: 1px solid #8a75ff;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(108, 82, 255, 0.5);
+}
+
+/* Bouton de suppression (pour Dev B) */
+.btn-danger {
+  background: linear-gradient(90deg, #a82638, #e63946);
+  border: 1px solid #ff6b7a;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  width: auto;
+}
+
+.btn-danger:hover {
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.5);
+}
+
+/* Lien de bascule inscription / connexion */
+.switch-text {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #b8b2d8;
+}
+
+.switch-text a {
+  color: #7c63ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+}
+
+/* Messages d'erreur (commun) */
+.error {
+  background-color: rgba(230, 57, 70, 0.15);
+  border: 1px solid #e63946;
+  color: #ff808b;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Tableau des contacts (pour Dev B) */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  color: #ffffff;
+}
+
+.table th, .table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #2e2459;
+}
+
+.table th {
+  background-color: #1b1145;
+  color: #b8b2d8;
+  font-weight: 600;
+}
+
+.table tr:hover {
+  background-color: rgba(94, 67, 243, 0.1);
+}
+
+/* Responsive (version mobile comme le téléphone sur ton image) */
+@media (max-width: 768px) {
+  .auth-card {
+    flex-direction: column;
+  }
+
+  .auth-welcome {
+    display: none; /* Masque le panneau diagonal sur petit écran comme sur ton aperçu mobile */
+  }
+
+  .auth-forms {
+    padding: 35px 25px;
+  }
 }
