@@ -6,10 +6,10 @@ Petit site web de carnet d'adresses en **HTML, CSS, JavaScript et PHP**. Un util
 
 | Membre | Rôle | Branche | Fichiers |
 |---|---|---|---|
-| (nom du Lead) | Lead / DevOps : Docker, CI, README, stockage commun, fusion des PR, image Docker | `docs/readme`, `fix/integration` | `Dockerfile`, `docker-compose.yml`, `.github/workflows/*`, `README.md`, `src/storage.php` |
-| (nom Dev A) | Page d'inscription / connexion et design | `feature/inscription` | `src/index.html`, `src/auth.js`, `src/style.css` |
-| (nom Dev B) | Page des contacts et API des contacts | `feature/contacts` | `src/contacts.html`, `src/contacts.js`, `src/api.php` |
-| (nom Dev C) | Authentification PHP et tests | `feature/auth-tests` | `src/auth.php`, `tests/test_app.php` |
+| (levi-akoute) | Lead / DevOps : Docker, CI, README, stockage commun, fusion des PR, image Docker | `docs/readme`, `fix/integration` | `Dockerfile`, `docker-compose.yml`, `.github/workflows/*`, `README.md`, `src/storage.php` |
+| (angesibally) | Page d'inscription / connexion et design | `feature/inscription` | `src/index.html`, `src/auth.js`, `src/style.css` |
+| (Achi-prog) | Page des contacts et API des contacts | `feature/contacts` | `src/contacts.html`, `src/contacts.js`, `src/api.php` |
+| (moustaphasanfo379-ops) | Authentification PHP et tests | `feature/auth-tests` | `src/auth.php`, `tests/test_app.php` |
 ## Structure du projet
 
 ```
@@ -85,8 +85,8 @@ Pour repartir de zéro (efface les données) : `docker compose down -v`.
 L'image est construite automatiquement à chaque mise à jour de `main` et publiée sur GitHub Container Registry :
 
 ```bash
-docker pull ghcr.io/COMPTE_GITHUB/gestion-contacts:latest
-docker run -d -p 8080:80 ghcr.io/COMPTE_GITHUB/gestion-contacts:latest
+docker pull ghcr.io/levi-akoute/gestion-contacts:latest
+docker run -d -p 8080:80 ghcr.io/levi-akoute/gestion-contacts:latest
 ```
 
 Puis ouvrir http://localhost:8080.
