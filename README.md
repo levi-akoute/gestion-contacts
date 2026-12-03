@@ -85,8 +85,8 @@ Pour repartir de zéro (efface les données) : `docker compose down -v`.
 L'image est construite automatiquement à chaque mise à jour de `main` et publiée sur GitHub Container Registry :
 
 ```bash
-docker pull ghcr.io/COMPTE_GITHUB/gestion-contacts:latest
-docker run -d -p 8080:80 ghcr.io/COMPTE_GITHUB/gestion-contacts:latest
+docker pull ghcr.io/levi-akoute/gestion-contacts:latest
+docker run -d -p 8080:80 ghcr.io/levi-akoute/gestion-contacts:latest
 ```
 
 Puis ouvrir http://localhost:8080.
